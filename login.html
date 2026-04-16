@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شذاك-تسجيل الدخول / إنشاء حساب</title>
+<style>
+  * {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Reem Kufi', sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    background-image: url('LOGsign.jpg'); /* ضع رابط الخلفية هنا */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* الهيدر */
+  header {
+    height: 160px;
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* محتوى الصفحة */
+  .container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 100px; /* المسافة عن الهيدر */
+    color: #756958;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 300px;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-bottom: 2px solid #756958;
+    background: transparent;
+    color: #756958;
+    font-size: 1rem;
+  }
+
+  input::placeholder {
+    color: #756958;
+  }
+
+  button {
+    width: 300px;
+    padding: 10px;
+    background-color: #756958;
+    color: white;
+    border: none;
+    border-radius:5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  button:hover {
+    background-color: #756958;
+  }
+
+  .toggle-link {
+    cursor: pointer;
+    color: #3b2901;
+    text-decoration: underline;
+    margin-top: 10px;
+  }
+
+</style>
+</head>
+<body>
+
+<header></header>
+
+<div class="container" id="form-container">
+  <h2 id="form-title">تسجيل الدخول</h2>
+  <input type="email" id="email" placeholder="البريد الإلكتروني">
+  <input type="password" id="password" placeholder="كلمة المرور">
+  <button onclick="login()">تسجيل الدخول</button>
+  <div class="toggle-link" onclick="toggleForm()">ليس لديك حساب؟ أنشئ حساب</div>
+</div>
+
+<script>
+  function toggleForm() {
+    const container = document.getElementById('form-container');
+    const title = document.getElementById('form-title');
+
+    if(title.innerText === "تسجيل الدخول") {
+      container.innerHTML = `
+        <h2 id="form-title">إنشاء حساب</h2>
+        <input type="text" id="username" placeholder="اسم المستخدم">
+        <input type="email" id="email" placeholder="البريد الإلكتروني">
+        <input type="password" id="password" placeholder="كلمة المرور">
+        <button onclick="signup()">إنشاء حساب</button>
+        <div class="toggle-link" onclick="toggleForm()">لديك حساب؟ تسجيل الدخول</div>
+      `;
+    } else {
+      location.reload();
+    }
+  }
+
+  function signup() {
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if(username && email && password) {
+      const user = {username, email, password};
+      localStorage.setItem('user', JSON.stringify(user));
+      alert('تم إنشاء الحساب بنجاح!');
+      location.reload(); // للعودة لتسجيل الدخول بعد إنشاء الحساب
+    } else {
+      alert('يرجى ملء جميع الحقول.');
+    }
+  }
+
+  function login() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const user = JSON.parse(localStorage.getItem('user'));
+
+    if(user && user.email === email && user.password === password) {
+      // عند تسجيل الدخول بنجاح، انتقل مباشرة إلى index.html
+      window.location.href = 'index.html';
+    } else {
+      alert('البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+    }
+  }
+</script>
+
+</body>
+</html>

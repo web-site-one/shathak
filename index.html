@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@300&display=swap" rel="stylesheet">
+
+<title>شذاك</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter', sans-serif;
+  overflow-x:hidden;
+}
+
+/* ===== السكشن الأول ===== */
+.hero-section{
+  height:100vh;
+  position:relative;
+}
+
+/* الفيديو */
+#bgVideo{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-1;
+}
+
+/* طبقة تغميق خفيفة (تعطي فخامة + وضوح) */
+.hero-section::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.2);
+}
+
+/* الهيدر */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+  position:relative;
+  z-index:2;
+}
+
+/* اللوقو */
+.logo {
+  width: 50px;
+  height: 50px;
+  position: relative;
+}
+
+.logo .head {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #e8d8d3;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.logo .body {
+  width: 20px;
+  height: 15px;
+  border: 2px solid #e8d8d3;
+  border-bottom: none;
+  border-radius: 0 0 30px 30px; 
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* تسجيل الدخول */
+.auth{
+  font-size:12px;
+  color:#e8d8d3;
+}
+
+.auth a{
+  text-decoration:none;
+  color:#e8d8d3;
+  margin:0 5px;
+}
+
+/* ===== السهم ===== */
+.scroll-down{
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  cursor:pointer;
+  z-index:2;
+}
+
+.scroll-down span{
+  display:block;
+  width:22px;
+  height:22px;
+  border-bottom:2px solid #fff;
+  border-right:2px solid #fff;
+  transform:rotate(45deg);
+  margin:-6px;
+  animation:move 1.5s infinite;
+}
+
+.scroll-down span:nth-child(2){
+  animation-delay:0.2s;
+}
+.scroll-down span:nth-child(3){
+  animation-delay:0.4s;
+}
+
+@keyframes move{
+  0%{
+    opacity:0;
+    transform:rotate(45deg) translate(-10px,-10px);
+  }
+  50%{opacity:1;}
+  100%{
+    opacity:0;
+    transform:rotate(45deg) translate(10px,10px);
+  }
+}
+
+/* ===== السكشن الثاني ===== */
+.second-section{
+  background:#F0EAD7;
+  padding:80px 20px;
+  text-align:center;
+}
+
+.second-section h1{
+  font-family:'Reem Kufi', sans-serif;
+  font-weight:300;
+  margin-bottom:20px;
+  font-size:28px;
+}
+
+.second-section p{
+  max-width:700px;
+  margin:auto;
+  font-size:16px;
+  line-height:1.8;
+}
+
+/* ===== موبايل ===== */
+@media (max-width: 768px){
+
+  header{
+    padding:15px 20px;
+  }
+
+  .logo{
+    width:40px;
+    height:40px;
+  }
+
+  .logo .head{
+    width:10px;
+    height:10px;
+  }
+
+  .logo .body{
+    width:16px;
+    height:12px;
+    top:12px;
+  }
+
+  .auth{
+    font-size:11px;
+  }
+
+  .scroll-down{
+    bottom:20px;
+  }
+
+  .scroll-down span{
+    width:18px;
+    height:18px;
+  }
+
+  .second-section{
+    padding:60px 15px;
+  }
+
+  .second-section h1{
+    font-size:22px;
+  }
+
+  .second-section p{
+    font-size:14px;
+  }
+
+}
+
+
+
+    /* إعدادات عامة */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif; /* الخط الافتراضي لبقية النصوص */
+    }
+    body {
+        background-color: #F0EAD7;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 0;
+    }
+
+    /* العنوان */
+    .hero {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .hero h1 {
+        font-family: 'Reem Kufi', sans-serif; /* الخط المخصص فقط للعنوان */
+        font-weight: 300; /* نحيف */
+        font-size: 2rem;
+    }
+    .hero p {
+        font-size: 1.1rem;
+        font-weight: 400; /* عادي للنصوص */
+        max-width: 700px;
+        margin: 0 auto 20px auto;
+    }
+    .hero button {
+        padding: 10px 25px;
+        background-color: #7a5c52;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        font-weight: 400;
+        transition: background 0.3s;
+    }
+    .hero button:hover {
+        background-color: #7a5c52;
+    }
+
+    /* معرض الصور */
+    .gallery {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+    }
+    .gallery img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        transform: rotate(-2deg);
+        transition: transform 0.3s;
+    }
+    .gallery img:hover {
+        transform: rotate(0deg) scale(1.05);
+    }
+
+    .image-caption {
+        text-align: center;
+        margin-bottom: 40px;
+        font-weight: 400;
+        font-size: 1rem;
+    }
+
+    .about {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .about p {
+        max-width: 800px;
+        margin: 0 auto;
+        font-size: 1rem;
+        font-weight: 400;
+        padding: 0 10px;
+    }
+
+    .story {
+        margin-bottom: 40px;
+    }
+    .chapter {
+        background-color: #e2dfd7;
+        margin: 20px 0;
+        padding: 20px;
+        border-left: 5px solid #7a5c52;
+    }
+    .chapter h3 {
+        margin-bottom: 10px;
+    }
+
+    .contact {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .contact form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    .contact input {
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+    button {
+        padding: 10px;
+        background-color: #7a5c52;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+        .gallery {
+            flex-direction: column;
+            align-items: center;
+        }
+        .gallery img {
+            width: 200px;
+            height: 200px;
+        }
+    }
+
+pre{
+  direction: rtl;
+  text-align: center; /* يخلي الكلام بالنص */
+  unicode-bidi: isolate;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero-section">
+
+  <video id="bgVideo" autoplay muted playsinline>
+    <source src="backG.mp4" type="video/mp4">
+  </video>
+
+  <header>
+   <a href="profile.html"><div class="logo">
+      <div class="head"></div>
+      <div class="body"></div>
+    </div>
+
+    <div class="auth">
+      <a href="login.html">تسجيل دخول</a>
+    </div></a> 
+  </header>
+
+  <div class="scroll-down" onclick="goDown()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+</section>
+
+<section class="second-section" id="next">
+ <div class="container">
+    <section class="hero">
+        <h1>لماذا شذاك؟</h1>
+        <pre> "تُعد حاسة الشم "الحاسة المنسية  
+رغم كونها الأقوى اتصالاً بالجهاز الحوفي
+<b>(Limbic System) </b>
+في الدماغ , وهو المسوؤل المباشر 
+عن العواطف والذاكرة 
+طويلة الأمد , لقد طورنا هذا الموقع 
+ليقيننا العلمي بأن الرائحة 
+,هي أقصر طريق لأستعادة الذكريات المحجوبة
+و أن التغير في كفاءتها هو
+"المؤشر الحيوي"
+الأسبق للكشف عن التدهور العصبي 
+مثل (الزهايمر) والأمراض الأيضية مثل (السكري)
+ .قبل ظهور الأعراض السريرية بسنوات
+هدفنا هو تحويل (الشم) من مجرد إدراك حسي 
+الى سجل طبي وجداني يحمي ماضيك
+ويؤمن مستقبلك</pre>
+    </section>
+
+    <section class="gallery">
+        <img src="https://i.pinimg.com/736x/02/1c/c0/021cc04c1a2fe77292f62d7147c7a9e6.jpg" alt="صورة ثانية">
+        <img src="https://i.pinimg.com/736x/e3/bd/20/e3bd202dad16ceff4366474fa1f90aee.jpg" alt="صورة ثالثة">
+    </section>
+
+
+    <br><br><br><br>
+
+    <section class="story">
+        <div class="chapter">
+            <h3>القسم الاول : المكتبة العطرية</h3>
+            <pre>
+لماذا "المكتبة العطرية"؟
+في عالم العطور، يسعى الشغوفون لجمع 
+,أندر القنينات وأثمن الأريج في "مكتبات عطرية" خاصة
+ تقديراً لقيمتها وتفردها؛
+ ونحن نؤمن أن ذكرياتك العطرية 
+ .هي المخطوطات الأندر والأكثر قيمة
+
+ : هدف القسم
+ "توثيق "هوية روحك
+, عبر أرشفة الروائح المرتبطة بتفاصيل حياتك
+ وربطها بمشاعركِ؛
+ ليكون هذا القسم مرجعاً وأرشيفاً دائماً
+ يمكنك العودة إليه عند الحاجة لاستعادة تفاصيل ذكرياتك
+المفقودة وإبقائها حية لا تُنسى.
+
+<b>كيف تبدأ رحلة التدوين؟</b>
+
+(خطوات الأستخدام)
+
+لجعل مكتبتك العطرية تنبض بالحياة، اتبع
+ :الخطوات البسيطة التالية
+
+1. اقتناص اللحظة: عند شعورك برائحة
+مميزة (عطر، مكان، ذكرى عابرة)، افتح
+"قسم "المكتبة العطرية
+2. تسمية الرائحة: امنح الرائحة اسماً
+يعبر عنها 
+مثلاً : ( "رائحة مطر الطفولة" أو"قهوة الصباح الأول")
+3. ربطها "باللون"
+اختر لون الشعور الذي تحس به
+ تجاه هذه الرائحة.
+4. تدوين القصه :
+ اكتب تفاصيل الموقف أو الشخص أو المكان 
+ المرتبط بهذه الرائحة
+لتوثيقها.
+5. الأرشفة االدائمة :
+ بمجرد الحفظ
+  ستنتقل الرائحة إلى أرشيفك الخاص
+حيث يمكنك العودة إليها
+ في أي وقت لاستعادة تلك اللحظة بكامل تفاصيلها
+الحسية.
+</pre>
+        </div>
+          <div class="chapter">
+            <h3>القسم الثاني ركن الطوارئ: رادار الامان</h3>
+            <pre>
+.لماذا سمي بهذا الاسم؟
+لأن التغير في حاسة الشم
+ هو "نداء استغاثة" مبكر من الجسد؛
+ فهو الركن المخصص لليقظة الصحية والتدخل
+الاستباقي قبل تفاقم الأعراض.
+
+: هدف القسم
+رصد المؤشرات الحيوية المرتبطة بالروائح
+(الخطرة أو الوهمية) وتحليل تكرارها،
+لتقديم توجيه وقائي يساعدك في معرفة 
+.الوقت المناسب لاستشارة المختص
+
+كيف تستخدم ركن الطوارئ؟ (خطوات
+سريعة)
+
+1. الاختيار: حدد نوع الرائحة الغريبة التى معرت بها
+ (مثل: أسيتون، حريق وهمي، أر فقدان تمييز الروائح).
+2. القياس (5-1): 
+اختر عدد المرات التي تكرر فيها هذا الشعور 
+لتقييم مستوى
+الخطورة.
+3.التحليل:
+ اقرأ التنبيه الفوري الذي يظهر لك
+  بناءً على تكرار الرائحة ودلالتها العلمية.
+4.التوجيه:
+ اتبع النصيحة الوقائية
+ المقترحه
+  (مراقبة، فحص منزلي، أو زيارة طبيب)
+5. التقرير:
+ احتفظ بسجل هذه التنبيهات
+لمشاركتها مع المختص عند الحاجة
+سرعة التشخيص.
+</pre>
+        </div>
+    </section>
+
+     <section class="about">
+        <p>ختاماً: عن مشروعنا
+هذا العمل هو ثمرة جهد شغوفه لطالبات الصف الثالث الثانوي (مسار الصحة والحياة). انطلقنا من فكرة أن "الذاكرة هي أغلى ما ملك"، وأن حاسة الشم هي الحارس الوفي لهذه الذاكرة.
+مشروع "شذى الذاكرة" وتطبيقه "شذاك" ليس مجرد متطلب تخرج، بل هو رسالة علمية وإنسانية نسعى من خلالها لتوظيف التقنية في خدمة الصحة النفسية والوقاية المبكرة، لنضمن أن يبقى شذى ذكرياتكم حياً.. للأبد.</p>
+    </section>
+           <a href="menue.html"> <button>start</button> </a> 
+
+<script>
+function goDown(){
+  document.getElementById("next").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+const video = document.getElementById("bgVideo");
+
+video.addEventListener("ended", () => {
+  setTimeout(() => {
+    video.currentTime = 0;
+    video.play();
+  }, 30000);
+});
+</script>
+
+</body>
+</html>

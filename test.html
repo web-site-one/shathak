@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شذاك - ركن الطوارئ</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Reem Kufi', sans-serif;
+    background-image: url("https://i.pinimg.com/1200x/87/06/23/870623814befa821ca7c6bc2bf800920.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    direction: rtl;
+    color: #f5efe6;
+  }
+
+  header {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 60px;
+    background: rgba(110, 81, 43, 0.658);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    color: #f5efe6;
+    border: 1px solid rgba(255,255,255,0.2);
+    z-index: 1000;
+  }
+
+  main {
+    max-width: 480px;
+    margin: 110px auto 50px auto;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .odor-card {
+    background: rgba(110, 81, 43, 0.658);
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .odor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+
+  .odor-name {
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #f5efe6;
+  }
+
+  .odor-description {
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    color: #e6dccf;
+  }
+
+  .result {
+    margin-top: 10px;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    background-color: rgba(255,255,255,0.15);
+    color: #f5efe6;
+    backdrop-filter: blur(5px);
+  }
+
+  /* ===== دوائر التقييم ===== */
+  .rating {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid #f5efe6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #f5efe6;
+    transition: all 0.2s;
+  }
+
+  .circle.selected {
+    background-color: #f5efe6;
+    color: #6e512b;
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+
+<header>شذاك - ركن الطوارئ</header>
+
+<main>
+
+  <div class="odor-card">
+    <div class="odor-name">رائحة "الفاكهة المتخمرة" أو "الأسيتون"</div>
+    <div class="odor-description">قد ترتبط بمرض السكري. يشعر الجسم بحرق الدهون بدلاً من الغلوكوز، مما ينتج الكيتونات التي تخرج عن طريق التنفس برائحة تشبه التفاح المتخمر.</div>
+    <div class="rating">
+      <span class="circle" data-value="1">1</span>
+      <span class="circle" data-value="2">2</span>
+      <span class="circle" data-value="3">3</span>
+      <span class="circle" data-value="4">4</span>
+      <span class="circle" data-value="5">5</span>
+    </div>
+    <div class="result"></div>
+  </div>
+
+  <div class="odor-card">
+    <div class="odor-name">رائحة "الخبز المحروق" أو الروائح الوهمية</div>
+    <div class="odor-description">قد تشير لنوبات الصرع أو السكتة الدماغية. هي هلوسة شمية نتيجة اضطراب الإشارات الكهربائية في الفص الشمي.</div>
+    <div class="rating">
+      <span class="circle" data-value="1">1</span>
+      <span class="circle" data-value="2">2</span>
+      <span class="circle" data-value="3">3</span>
+      <span class="circle" data-value="4">4</span>
+      <span class="circle" data-value="5">5</span>
+    </div>
+    <div class="result"></div>
+  </div>
+
+  <div class="odor-card">
+    <div class="odor-name">رائحة "السمك" أو "الأمونيا"</div>
+    <div class="odor-description">قد ترتبط بمشاكل في الكلى. عندما تعجز الكلى عن تصفية اليوريا، يخرج النيتروجين عن طريق التنفس أو الجلد برائحة الأمونيا.</div>
+    <div class="rating">
+      <span class="circle" data-value="1">1</span>
+      <span class="circle" data-value="2">2</span>
+      <span class="circle" data-value="3">3</span>
+      <span class="circle" data-value="4">4</span>
+      <span class="circle" data-value="5">5</span>
+    </div>
+    <div class="result"></div>
+  </div>
+
+  <div class="odor-card">
+    <div class="odor-name">رائحة "الخشب القديم" أو "التراب"</div>
+    <div class="odor-description">قد ترتبط ببكتيريا معينة في حالات حمى التيفوئيد، تؤدي لتغير كيمياء العرق واللعاب وإنتاج رائحة مميزة.</div>
+    <div class="rating">
+      <span class="circle" data-value="1">1</span>
+      <span class="circle" data-value="2">2</span>
+      <span class="circle" data-value="3">3</span>
+      <span class="circle" data-value="4">4</span>
+      <span class="circle" data-value="5">5</span>
+    </div>
+    <div class="result"></div>
+  </div>
+
+</main>
+
+<script>
+document.querySelectorAll('.odor-card').forEach(card => {
+  const circles = card.querySelectorAll('.circle');
+  const result = card.querySelector('.result');
+
+  circles.forEach(circle => {
+    circle.addEventListener('click', () => {
+      circles.forEach(c => c.classList.remove('selected'));
+      circle.classList.add('selected');
+
+      const value = parseInt(circle.dataset.value);
+      let message = "";
+      if (value === 1 || value === 2) message = "ظهور عابر: قد يكون السبب بيئي أو إرهاق مؤقت.";
+      else if (value === 3) message = "تنبيه الانتباه: راقب الأمر وقد يحتاج فحص منزلي.";
+      else if (value === 4 || value === 5) message = "مخطوطة حرجة - نداء الأمان: استشارة الطبيب فوراً.";
+
+      result.textContent = `التقييم: ${value} - ${message}`;
+    });
+  });
+});
+</script>
+<script>
+// استدعاء بيانات المستخدم المسجل دخوله (مفترض أنه تم تسجيل الدخول وتخزين بياناته في localStorage)
+const currentUser = JSON.parse(localStorage.getItem('user'));
+const userKey = currentUser ? currentUser.email : 'guest'; // مفتاح تخزين يعتمد على البريد الإلكتروني
+
+// استرجاع التقييمات السابقة إذا كانت موجودة
+const savedRatings = JSON.parse(localStorage.getItem('ratings')) || {};
+
+// وظيفة التقييم
+document.querySelectorAll('.odor-card').forEach((card, index) => {
+  const circles = card.querySelectorAll('.circle');
+  const result = card.querySelector('.result');
+
+  // استرجاع التقييم السابق لهذا المستخدم وهذا البطاقة
+  if(savedRatings[userKey] && savedRatings[userKey][index] !== undefined) {
+    const value = savedRatings[userKey][index];
+    circles.forEach(c => c.classList.remove('selected'));
+    circles[value - 1].classList.add('selected');
+    result.textContent = getMessage(value);
+  }
+
+  circles.forEach(circle => {
+    circle.addEventListener('click', () => {
+      circles.forEach(c => c.classList.remove('selected'));
+      circle.classList.add('selected');
+
+      const value = parseInt(circle.dataset.value);
+      result.textContent = getMessage(value);
+
+      // حفظ التقييم في localStorage
+      if(!savedRatings[userKey]) savedRatings[userKey] = {};
+      savedRatings[userKey][index] = value;
+      localStorage.setItem('ratings', JSON.stringify(savedRatings));
+    });
+  });
+});
+
+// رسالة حسب التقييم
+function getMessage(value) {
+  if (value === 1 || value === 2) return `التقييم: ${value} - ظهور عابر: قد يكون السبب بيئي أو إرهاق مؤقت.`;
+  if (value === 3) return `التقييم: ${value} - تنبيه الانتباه: راقب الأمر وقد يحتاج فحص منزلي.`;
+  if (value === 4 || value === 5) return `التقييم: ${value} - مخطوطة حرجة - نداء الأمان: استشارة الطبيب فوراً.`;
+}
+</script>
+
+</body>
+</html>

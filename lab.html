@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبتي العطرية</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-color: #f3ede5;
+
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(255,255,255,0.6), transparent 60%),
+    linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 78px,
+      #d2b48c 78px,
+      #b8956f 84px,
+      transparent 84px,
+      transparent 160px
+    );
+
+  background-size: 100% 160px;
+}
+
+header {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 50px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 10;
+}
+
+.container {
+  margin: 95px 10px 30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 45px 16px;
+  justify-items: center;
+}
+
+.perfume {
+  position: relative;
+  width: 68%;   /* صغّرنا شوي */
+  height: 115px; /* أصغر عشان يرجع متوازن */
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+}
+
+.perfume::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65%;
+  height: 5px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 50%;
+  filter: blur(3px);
+}
+
+.perfume:hover {
+  transform: translateY(-4px);
+}
+
+.cap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 10px;
+  background: #d7c3aa;
+  border-radius: 4px;
+  z-index: 3;
+}
+
+.neck {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 8px;
+  background: #eee4d8;
+  border-radius: 2px;
+  z-index: 3;
+}
+
+.body {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 85px; /* أصغر */
+  border-radius: 12px;
+  border: 1px solid rgba(180,150,120,0.35);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #6d5440;
+  z-index: 1;
+}
+
+.title {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.desc {
+  font-size: 0.7rem;
+}
+
+.date {
+  font-size: 0.65rem;
+  opacity: 0.8;
+}
+
+/* زر الحذف */
+.delete {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.25);
+  color: white;
+  cursor: pointer;
+}
+
+/* زر الإضافة */
+.add .body {
+  font-size: 1.6rem;
+  color: #8a6a4d;
+}
+
+/* المودال */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  width: 80%;
+  max-width: 300px;
+  text-align: center;
+}
+
+.modal-content input {
+  width: 90%;
+  padding: 5px;
+  margin: 5px 0;
+}
+
+.feelings button {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>مكتبتي العطرية</header>
+
+<div class="container" id="container"></div>
+
+<!-- المودال -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <input id="title" placeholder="اسم العطر">
+    <input id="desc" placeholder="الوصف">
+    <input id="date" placeholder="التاريخ (اختياري)">
+
+    <div class="feelings">
+      <button onclick="selectFeeling('سعادة')">سعادة</button>
+      <button onclick="selectFeeling('الحنين')">الحنين</button>
+      <button onclick="selectFeeling('برتقالي')">الشغف والحماس</button>
+      <button onclick="selectFeeling('أزرق')">الطمأنينة</button>
+      <button onclick="selectFeeling('رمادي')">الحزن والفقد</button>
+      <button onclick="selectFeeling('أخضر')">الأمان والامتنان</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const container = document.getElementById('container');
+const modal = document.getElementById('modal');
+
+const currentUser = JSON.parse(localStorage.getItem('user'));
+const userKey = currentUser ? currentUser.email : 'guest';
+
+const savedCards = JSON.parse(localStorage.getItem('cards')) || {};
+
+loadCards();
+createAdd();
+
+function openModal() {
+  modal.style.display = "flex";
+}
+
+function selectFeeling(type) {
+  const title = document.getElementById('title').value;
+  const desc = document.getElementById('desc').value;
+  const date = document.getElementById('date').value;
+
+  let color;
+
+  switch(type) {
+    case 'سعادة': color = '#f7e4b2'; break;
+    case 'الحنين': color = '#e8c7ff'; break;
+    case 'برتقالي': color = '#ffc48a'; break;
+    case 'أزرق': color = '#a9dcff'; break;
+    case 'رمادي': color = '#b7c4d6'; break;
+    case 'أخضر': color = '#a6b07a'; break;
+  }
+
+  const card = {title, desc, date, color};
+
+  if (!savedCards[userKey]) savedCards[userKey] = [];
+  savedCards[userKey].push(card);
+
+  localStorage.setItem('cards', JSON.stringify(savedCards));
+
+  createPerfume(card);
+  modal.style.display = "none";
+}
+
+function createPerfume({title, desc, date, color}) {
+  const el = document.createElement('div');
+  el.className = 'perfume';
+
+  el.innerHTML = `
+    <div class="cap"></div>
+    <div class="neck"></div>
+    <div class="body" style="background:${color}">
+      <button class="delete" onclick="deleteCard(this)">×</button>
+      <div class="title">${title}</div>
+      <div class="desc">${desc || ''}</div>
+      ${date ? `<div class="date">${date}</div>` : ''}
+    </div>
+  `;
+
+  container.appendChild(el);
+}
+
+function deleteCard(btn) {
+  const cardEl = btn.parentElement.parentElement;
+  cardEl.remove();
+
+  savedCards[userKey] = savedCards[userKey].filter((_, i) => true);
+  localStorage.setItem('cards', JSON.stringify(savedCards));
+}
+
+function loadCards() {
+  if (savedCards[userKey]) {
+    savedCards[userKey].forEach(c => createPerfume(c));
+  }
+}
+
+function createAdd() {
+  const el = document.createElement('div');
+  el.className = 'perfume add';
+  el.onclick = openModal;
+
+  el.innerHTML = `
+    <div class="cap"></div>
+    <div class="neck"></div>
+    <div class="body">+</div>
+  `;
+
+  container.appendChild(el);
+}
+</script>
+
+</body>
+</html>
